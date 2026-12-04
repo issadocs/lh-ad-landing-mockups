@@ -47,3 +47,13 @@ Fact-check sheet: [Legal Hero Ad Landing Pages – Fact Check (Dec 4, 2026)](htt
 ## Reviewer aids (remove before publishing)
 
 Near the bottom of each page: a reviewer key explaining the yellow highlight, and a "Fact-check edits on this page" log.
+
+## Status update (Dec 4, 2026 recheck)
+
+- **Revocable Living Trust**, benefit "Incapacity planning. Your successor trustee can manage trust assets without a
+  court-ordered conservatorship.": moved from Verified to **Pending attorney review** in the fact-check sheet (row 69), because
+  RSMo 456.7-704 does not say a successor trustee manages trust assets without a court-ordered conservatorship.
+  It is now highlighted yellow in revocable-living-trust.html.
+- Row 95 (Financial POA, "your family may have to ask the court to appoint a conservator") stays **Verified**; source added: RSMo 475.010.
+- Sheet totals now: 103 claims, 79 Verified, 5 Needs fix, 19 Pending attorney review.
+- Base color: the hero sections and CTA bands use navy #222d3a.
