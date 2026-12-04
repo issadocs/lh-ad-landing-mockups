@@ -1,2 +1,49 @@
-# lh-ad-landing-mockups
-Mockups of the edited Legal Hero ad landing pages (fact-check Dec 4, 2026). Not live.
+# Legal Hero ad landing page mockups (edited per fact-check, Dec 4, 2026)
+
+Mockups only. Nothing here is live, and nothing on golegalhero.com has been changed.
+
+These are static HTML mockups of the **edited versions** of six Legal Hero Google Ads landing page drafts
+(Google Docs in issadocs, Dec 4, 2026). The wording fixes from the fact-check are applied.
+Lines that are **pending attorney review** are marked with a **yellow highlight** and an HTML comment
+`<!-- PENDING ATTORNEY REVIEW: ... -->`.
+
+Fact-check sheet: [Legal Hero Ad Landing Pages – Fact Check (Dec 4, 2026)](https://docs.google.com/spreadsheets/d/1M16sTpyThPAGxFwNwyg62ifAHpJQxHRSTUxJWGtfX8M/edit)
+
+## Pages
+
+| Page | File | Preview (raw.githack) |
+|---|---|---|
+| Index | index.html | https://raw.githack.com/issadocs/lh-ad-landing-mockups/main/index.html |
+| 1) Estate Planning | estate-planning.html | https://raw.githack.com/issadocs/lh-ad-landing-mockups/main/estate-planning.html |
+| 2) Petition to Determine Heirs | petition-to-determine-heirs.html | https://raw.githack.com/issadocs/lh-ad-landing-mockups/main/petition-to-determine-heirs.html |
+| 3) Small Estate Affidavit | small-estate-affidavit.html | https://raw.githack.com/issadocs/lh-ad-landing-mockups/main/small-estate-affidavit.html |
+| 4) Revocable Living Trust | revocable-living-trust.html | https://raw.githack.com/issadocs/lh-ad-landing-mockups/main/revocable-living-trust.html |
+| 5) Beneficiary Deed | beneficiary-deed.html | https://raw.githack.com/issadocs/lh-ad-landing-mockups/main/beneficiary-deed.html |
+| 6) Financial POA | financial-power-of-attorney.html | https://raw.githack.com/issadocs/lh-ad-landing-mockups/main/financial-power-of-attorney.html |
+
+## Fact-check wording edits applied
+
+- **Petition to Determine Heirs**, FAQ "What if an heir has died too?": "The petition lists the heir's date of death." is now
+  "The petition lists the names and addresses of the people who claim through that heir." (RSMo 473.663.1(3))
+- **Small Estate Affidavit**, H1: "Missouri Small Estate Affidavit: For Estates of $40,000 or Less" is now
+  "Missouri Small Estate Affidavit for Estates of $40,000 or Less (After Liens and Debts)" (RSMo 473.097.1(1))
+- **Small Estate Affidavit**, checklist: added ", or a refusal of letters." (RSMo 473.097.1(2))
+- **Small Estate Affidavit**, publication (process step and bond FAQ): added "unless the court waives publication
+  (in St. Louis County, publication is waived if more than a year has passed since death)." (RSMo 473.097.5; St. Louis County small estate packet 08-2025)
+- **Financial POA**, "Missouri Requirements" and FAQ: "a power of attorney ends if you become incapacitated" is now
+  "your agent's authority under a power of attorney is suspended if you become incapacitated" (RSMo 404.714.6)
+
+## Landing page features
+
+- Mockup banner at the top: "MOCKUP – not live – edited per fact-check Dec 4, 2026"
+- `<meta name="robots" content="noindex, nofollow">` on every page; robots.txt disallows everything
+- Above-the-fold "Request a Free Consultation" button linking to https://golegalhero.com/contact/
+- Click-to-call links `tel:3148163081` (header, hero, CTA bands, closing section)
+- Sticky mobile call bar (shown under 768px)
+- Consultation forms are mockups: they do not submit anywhere
+- Brand: Source Serif Pro headings, Poppins body; #222d3a, #18212b, #00a34b, #005aaa, gradient #008374 to #006a96, #f9f9f9
+- Logos are inlined as data URIs (no image files)
+
+## Reviewer aids (remove before publishing)
+
+Near the bottom of each page: a reviewer key explaining the yellow highlight, and a "Fact-check edits on this page" log.
