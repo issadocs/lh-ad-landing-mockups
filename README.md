@@ -109,7 +109,7 @@ Updated from a language and conversion review of the homepage, applied to the [H
 - The mid CTA includes the office address, hours (Monday through Friday, 8 a.m. to 5 p.m.), and a Google Maps directions link. There are no reviews.
 - Heirship is in the nav and the footer. Disclaimers appear once, in the footer. The thin "Work Directly With David" section is removed.
 - A review recommended no stats strip; that is the default, with the toggle still in the reviewer notes.
-- Testimonials, the "Success & Security" slogan, trust administration, and the footer email address are still on the page, pending David's decisions.
+- Testimonials, trust administration, and the footer email address are still on the page, pending David's decisions. Issa cut the "Success & Security" slogan on December 8.
 
 - The meta description and hero subhead now put the name first: "David Koonce, a St. Louis estate planning attorney and CPA." The meta description is 153 characters.
 - Issa confirmed on December 8 that the CPA license is active. The visible copy uses the CPA wording in the meta description, the hero subhead, and the About paragraphs. Pending-CPA reviewer notes and highlights are removed. Years of experience is still pending the bar admission year.
