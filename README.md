@@ -14,6 +14,7 @@ Fact-check sheet: [Legal Hero Ad Landing Pages – Fact Check (Dec 4, 2026)](htt
 | Page | File | Preview (raw.githack) |
 |---|---|---|
 | Index | index.html | https://raw.githack.com/issadocs/lh-ad-landing-mockups/main/index.html |
+| Revised Homepage | homepage.html | https://raw.githack.com/issadocs/lh-ad-landing-mockups/main/homepage.html |
 | 1) Estate Planning | estate-planning.html | https://raw.githack.com/issadocs/lh-ad-landing-mockups/main/estate-planning.html |
 | 2) Petition to Determine Heirs | petition-to-determine-heirs.html | https://raw.githack.com/issadocs/lh-ad-landing-mockups/main/petition-to-determine-heirs.html |
 | 3) Small Estate Affidavit | small-estate-affidavit.html | https://raw.githack.com/issadocs/lh-ad-landing-mockups/main/small-estate-affidavit.html |
@@ -57,3 +58,17 @@ Near the bottom of each page: a reviewer key explaining the yellow highlight, an
 - Row 95 (Financial POA, "your family may have to ask the court to appoint a conservator") stays **Verified**; source added: RSMo 475.010.
 - Sheet totals now: 103 claims, 79 Verified, 5 Needs fix, 19 Pending attorney review.
 - Base color: the hero sections and CTA bands use navy #222d3a.
+
+## Revised homepage (Dec 7, 2026)
+
+Mockup only. Nothing on golegalhero.com has been changed.
+
+Built from the paste-ready section of the [Legal Hero Homepage Copy Revision](https://docs.google.com/document/d/1OID59ocPJ-El4CkOgA_52Esx-r8HPPoWzldoiz_WNTc/edit) Doc in issadocs.
+
+- SEO title and meta, section headings and body copy follow that Doc.
+- Short consultation form is a reusable component (`consult-form.js`), placed mobile-first near the top. It does not submit anywhere. Intended live redirect: `/thank-you/?form=home-top`, `form_id` `home-top`, notifications to info@golegalhero.com.
+- Removed "Saved Millions," "2000 Clients Served," "our attorneys," and "expert" / "expert assistance." The Belinda C. testimonial is hidden, wording unchanged.
+- Stats-strip Option A ("Attorney and CPA · Work directly with David · Free consultation") and Option B (no strip) are both on the page, labelled as pending David's OK.
+- Footer includes the Missouri Rule 4-7.2(f) disclaimer and the Doc's "not legal advice" line.
+- No prices.
+- Preview: https://raw.githack.com/issadocs/lh-ad-landing-mockups/main/homepage.html (raw.githack, not rawcdn).
