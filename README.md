@@ -114,3 +114,10 @@ Updated from a language and conversion review of the homepage, applied to the [H
 - The meta description and hero subhead now put the name first: "David Koonce, a St. Louis estate planning attorney and CPA." The meta description is 153 characters.
 - Issa confirmed on December 8 that the CPA license is active. The visible copy uses the CPA wording in the meta description, the hero subhead, and the About paragraphs. Pending-CPA reviewer notes and highlights are removed. Years of experience is still pending the bar admission year.
 - Option A of the stats strip can now read "Attorney and CPA · Work directly with David · Free consultation." No strip is still the default, and the strip versus no strip is still David's choice.
+
+## Trust strip approved (December 8, 2026)
+
+Mockup only. Nothing on golegalhero.com has been changed.
+
+- Issa approved showing the trust strip by default. The homepage mockup now shows "Attorney and CPA · Work directly with David · Free consultation" directly under the hero, with no toggle and no pending note.
+- "Work directly with David" appears only in that strip.
