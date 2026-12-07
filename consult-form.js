@@ -37,14 +37,14 @@
             "<option>Other</option>" +
           "</select></div>" +
         "</div>" +
-        '<div class="field"><label for="' + idPrefix + '-message">Anything you&rsquo;d like David to know? <span class="optional-label">(optional)</span></label>' +
-        '<textarea id="' + idPrefix + '-message" name="message" rows="3"></textarea></div>' +
-        '<button class="btn btn-green" type="submit">Request My Free Consultation</button>' +
+        '<div class="field"><label for="' + idPrefix + '-message">Anything you&rsquo;d like to share? <span class="optional-label">(optional, no confidential details)</span></label>' +
+        '<textarea id="' + idPrefix + '-message" name="message" rows="3"></textarea>' +
+        '<p class="small-print">Please don&rsquo;t include confidential details or anything urgent. For urgent matters, <a href="tel:3148163081">call (314) 816-3081</a>.</p></div>' +
+        '<button class="btn btn-green" type="submit">Request a Free Consultation</button>' +
       "</form>" +
-      '<p class="small-print">Please do not include confidential or time-sensitive information.</p>' +
       '<p class="small-print">Submitting this form does not create an attorney-client relationship.</p>' +
       '<div class="form-success" hidden>' +
-        "<p>Thank you. Your request is in. David&rsquo;s office will be in touch during business hours, Monday to Friday, 8 a.m. to 5 p.m. If you need to reach David sooner, please <a href=\"tel:3148163081\">call (314) 816-3081</a>. Sending this form does not create an attorney-client relationship.</p>" +
+        "<p>Thank you. We received your request. David&rsquo;s office will contact you during business hours, Monday through Friday, 8 a.m. to 5 p.m. If you need to reach David sooner, please <a href=\"tel:3148163081\">call (314) 816-3081</a>. Sending this form does not create an attorney-client relationship.</p>" +
       "</div>"
     );
   }

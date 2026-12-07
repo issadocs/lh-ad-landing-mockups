@@ -95,3 +95,18 @@ Mockup only. Nothing on golegalhero.com has been changed. The copywriter is upda
 - All six ad landing mockups now use `consult-form.js` in place of their previous top and bottom forms, each with its own `form_id` (`lp-estate-planning`, `lp-estate-planning-bottom`, and the same pattern for the other pages). Existing fact-checked copy and non-hours pending highlights are unchanged.
 
 Preview: https://raw.githack.com/issadocs/lh-ad-landing-mockups/main/homepage.html (raw.githack, not rawcdn).
+
+
+## Revised homepage (December 8, 2026)
+
+Mockup only. Nothing on golegalhero.com has been changed.
+
+Updated from a language and conversion review of the homepage, applied to the [Homepage Copy Revision](https://docs.google.com/document/d/1OID59ocPJ-El4CkOgA_52Esx-r8HPPoWzldoiz_WNTc/edit) Doc and to `homepage.html` / `consult-form.js`.
+
+- Wording was revised for more natural American English, with a consistent Oxford comma, "Monday through Friday," and one CTA label: "Request a Free Consultation."
+- Section order is hero (form under the headline on mobile), How David Can Help, mid CTA, Meet David, testimonials, bottom CTA, then the footer.
+- On mobile, the sticky call bar is the only call button besides the form. The extra hero call button is hidden on phones.
+- The mid CTA includes the office address, hours (Monday through Friday, 8 a.m. to 5 p.m.), and a Google Maps directions link. There are no reviews.
+- Heirship is in the nav and the footer. Disclaimers appear once, in the footer. The thin "Work Directly With David" section is removed.
+- A review recommended no stats strip; that is the default, with the toggle still in the reviewer notes.
+- Testimonials, the "Success & Security" slogan, trust administration, and the footer email address are still on the page, pending David's decisions.
