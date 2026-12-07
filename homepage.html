@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Source+Serif+Pro:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>
-/* Homepage-only mockup styles; ad landing pages are unchanged */
+/* Homepage-only layout; shared review-note and form styles live in style.css */
 .site-nav{display:flex;align-items:center}
 .nav-desktop{display:none;list-style:none;padding:0;margin:0;gap:16px;flex-wrap:wrap}
 .nav-desktop a{color:var(--ink);font-size:14px;font-weight:500;text-decoration:none}
@@ -26,12 +26,6 @@
   .nav-desktop{display:flex}
   .nav-toggle{display:none}
 }
-.form-annotate{display:block;background:#fff8d6;border:1px dashed #e6c200;border-radius:4px;padding:10px 12px;font-size:13px;color:#1d4d33;margin:12px 0 0;line-height:1.55}
-.optional-label{font-weight:400;color:var(--muted)}
-.form-success{background:#e8f6ee;border-left:4px solid var(--green);border-radius:0 4px 4px 0;padding:14px 16px;margin-top:8px}
-.form-success p{margin:0}
-.option-panel{background:#fffbe6;border:1px solid #e6c200;border-radius:6px;padding:16px 18px;margin:0 auto;max-width:1200px}
-.option-panel .option-label{font-size:14px;font-weight:600;margin:0 0 12px;color:var(--ink)}
 .strip-toggle{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .strip-toggle button{font-family:var(--sans);font-size:14px;font-weight:500;padding:8px 14px;border-radius:5px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
 .strip-toggle button[aria-pressed="true"]{background:var(--ink);color:#fff}
@@ -67,11 +61,41 @@
   .hero.home-hero .hero-actions{margin:14px 0 0}
   .site-nav{margin-left:auto}
 }
+
+/* Keep the mockup banner look when it also carries .review-note */
+.mockup-banner.review-note{background:#111;color:#ffe066;border:none;box-shadow:none;border-radius:0;margin:0;padding:9px 16px 9px 16px;text-align:center;font-weight:600;font-size:14px;letter-spacing:.08em;border-bottom:3px solid #ffe066}
+.mockup-banner.review-note .review-note-label{letter-spacing:.1em}
+.nav-desktop + .review-note{margin-top:0;max-width:280px;font-size:13px}
+@media (max-width:1099px){
+  .nav-desktop + .review-note{display:none} /* Q9 note is also in footer and services; hide the header copy when the desktop nav is hidden */
+}
+/* Mobile: full form directly under the H1, large and prominent. No jump-to-form button. */
+@media (max-width:767px){
+  .home-hero .hero-grid{display:flex;flex-direction:column;gap:16px}
+  .home-hero .hero-copy{display:contents}
+  .home-hero h1{order:1;margin-bottom:0}
+  .home-hero #consult-form{order:2}
+  .home-hero .sub{order:3;margin-top:8px}
+  .home-hero .hero-actions{order:4}
+  .home-hero .btn-jump-form{display:none}
+  .home-hero #consult-form.form-card,
+  .home-hero .form-card{padding:22px 16px 24px;border:3px solid #00a34b;box-shadow:0 12px 36px rgba(0,0,0,.28)}
+  .home-hero .form-card h2{font-size:26px;margin-bottom:10px}
+  .home-hero .form-card .form-intro{font-size:16px}
+  .home-hero .form-card .field input,
+  .home-hero .form-card .field select,
+  .home-hero .form-card .field textarea{font-size:18px;padding:14px 12px;min-height:52px}
+  .home-hero .form-card .btn{padding:16px 20px;font-size:18px}
+  .review-notes-toggle{top:auto;bottom:70px;right:10px} /* sit above the sticky call bar */
+}
+.home-form .field-row-3{display:grid;grid-template-columns:1fr;gap:12px}
 </style>
 </head>
 <body>
 <!-- MOCKUP BANNER: not live -->
-<div class="mockup-banner" role="note">MOCKUP &ndash; not live &ndash; revised homepage, Dec 7, 2026. Nothing on golegalhero.com has been changed. <a href="index.html" style="color:#ffe066;text-decoration:underline">Back to mockup index</a></div>
+<!-- REVIEW-NOTE START -->
+<div class="mockup-banner review-note" role="note"><span class="review-note-label" style="display:inline;margin-right:8px;color:#ffe066">REVIEWER NOTE</span> MOCKUP &ndash; not live &ndash; revised homepage, Dec 7, 2026. Nothing on golegalhero.com has been changed. <a href="index.html" style="color:#ffe066;text-decoration:underline">Back to mockup index</a></div>
+<!-- REVIEW-NOTE END -->
 <header class="site-header"><div class="wrap header-inner">
 <a class="logo" href="https://golegalhero.com/" aria-label="Legal Hero home"><img src="data:image/png;base64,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" alt="Legal Hero" width="190" height="75"></a>
 <nav class="site-nav" aria-label="Primary">
@@ -83,6 +107,12 @@
 <li><a href="https://golegalhero.com/resources/">Resources</a></li>
 <li><a href="https://golegalhero.com/contact/">Contact</a></li>
 </ul>
+<!-- REVIEW-NOTE START -->
+<aside class="review-note" role="note">
+<p class="review-note-label">REVIEWER NOTE</p>
+<div class="review-note-body"><p><strong>Open question (Q9):</strong> Whether to include Business Law here is not decided. This note marks the spot where a Business Law item would appear in the navigation, footer quick links, or services if David chooses to include it. It is not a decision to remove or keep the Business Law Office page.</p></div>
+</aside>
+<!-- REVIEW-NOTE END -->
 <details class="nav-toggle">
 <summary>Menu</summary>
 <ul>
@@ -104,27 +134,47 @@
 <h1>Estate Planning, Probate and Heirship Help for St. Louis Families</h1>
 <p class="sub">Wills, trusts, probate and heirship with attorney David Koonce, from your first call to your signed documents. Your consultation is free.</p>
 <div class="hero-actions">
-<a class="btn btn-green" href="#consult-form">Schedule a Free Consultation</a>
+<a class="btn btn-green btn-jump-form" href="#consult-form">Schedule a Free Consultation</a>
 <a class="btn btn-outline-white" href="tel:3148163081"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1L6.6 10.8z"/></svg>Call (314) 816-3081</a>
 </div>
 </div>
-<!-- Reusable consult form component (consult-form.js). Mounted here, mobile-first under the hero buttons / beside the hero on desktop. -->
-<div id="consult-form" data-consult-form data-form-id="home-top"></div>
+<div id="consult-form" data-consult-form data-form-id="home-top" data-live-shortcode="[fluentform id=&quot;1&quot;]"></div>
 </div></section>
 
 <div class="trust-wrap wrap">
-<div class="option-panel" id="stats-options">
-<p class="option-label">Stats-strip options &mdash; both versions are shown here as options pending David&rsquo;s OK (use the toggle to compare).</p>
-<div class="strip-toggle" role="group" aria-label="Stats strip versions pending David&rsquo;s OK">
+<div id="stats-options">
+<!-- REVIEW-NOTE START -->
+<aside class="review-note" role="note">
+<p class="review-note-label">REVIEWER NOTE</p>
+<div class="review-note-body"><p>Stats-strip options &mdash; both versions are shown here as options pending David&rsquo;s OK (use the toggle to compare). Option A also depends on an active CPA license.</p></div>
+</aside>
+<!-- REVIEW-NOTE END -->
+
+<!-- REVIEW-NOTE START -->
+<div class="strip-toggle review-note" role="group" aria-label="Stats strip versions pending David&rsquo;s OK">
+<p class="review-note-label">REVIEWER NOTE</p>
 <button type="button" id="btn-version-a" aria-pressed="true">Version A: show the strip</button>
 <button type="button" id="btn-version-b" aria-pressed="false">Version B: no strip</button>
 </div>
+<!-- REVIEW-NOTE END -->
 <div id="stats-version-a">
-<p class="small-print" style="margin:0 0 8px">Version A (pending David&rsquo;s OK): Attorney and CPA &middot; Work directly with David &middot; Free consultation</p>
-<div class="stats-strip">Attorney and CPA &middot; Work directly with David &middot; Free consultation</div>
+<!-- REVIEW-NOTE START -->
+<aside class="review-note" role="note">
+<p class="review-note-label">REVIEWER NOTE</p>
+<div class="review-note-body"><p>Version A (pending David&rsquo;s OK and an active CPA license).</p></div>
+</aside>
+<!-- REVIEW-NOTE END -->
+
+<div class="stats-strip"><mark class="pending" title="Pending an active CPA license">Attorney and CPA</mark> &middot; Work directly with David &middot; Free consultation</div>
 </div>
 <div id="stats-version-b" hidden>
-<p class="stats-removed">Version B (pending David&rsquo;s OK): the stats strip is removed. Nothing appears in this spot.</p>
+<!-- REVIEW-NOTE START -->
+<aside class="review-note" role="note">
+<p class="review-note-label">REVIEWER NOTE</p>
+<div class="review-note-body"><p>Version B (pending David&rsquo;s OK): the stats strip is removed. Nothing appears in this spot.</p></div>
+</aside>
+<!-- REVIEW-NOTE END -->
+
 </div>
 </div>
 </div>
@@ -137,11 +187,16 @@
 <div>
 <p class="attorney-tag">Meet Your Attorney</p>
 <p class="attorney-name">David Koonce</p>
-<h2>Meet David Koonce: Over 15 Years of Legal Experience</h2>
-<p>David Koonce is the owner and attorney at Legal Hero. He is a licensed Missouri attorney and a Certified Public Accountant (CPA), with over 15 years of legal experience.</p>
+<h2>Meet David Koonce</h2>
+<p>David Koonce is the owner and attorney at Legal Hero. He is <mark class="pending" title="Pending an active CPA license">a licensed Missouri attorney and a Certified Public Accountant (CPA)</mark>, <mark class="pending" title="Pending David&rsquo;s bar admission year (Q10)">with over 15 years of legal experience</mark>.</p>
 <p>David earned his Juris Doctor from Boston College Law School in 2010. He holds a Bachelor&rsquo;s in Chemistry (2006) and a Bachelor&rsquo;s and Master&rsquo;s in Accountancy (2007), all from the University of Missouri.</p>
-<p>As both an attorney and a CPA, David can speak to the legal and financial questions that often come up in estate planning and probate. He helps families with estate planning, probate and trust administration, and heirship. His informal slogan is &ldquo;Success &amp; Security.&rdquo;</p>
-<p>David enjoys triathlons, cooking (especially barbecue) and writing in the third person.</p>
+<p><mark class="pending" title="Pending an active CPA license">As both an attorney and a CPA</mark>, David can speak to the legal and financial questions that often come up in estate planning and probate. He helps families with estate planning, probate and trust administration, and heirship. His informal slogan is &ldquo;Success &amp; Security.&rdquo;</p>
+<!-- REVIEW-NOTE START -->
+<aside class="review-note" role="note">
+<p class="review-note-label">REVIEWER NOTE</p>
+<div class="review-note-body"><p><strong>Pending an active CPA license:</strong> &ldquo;a licensed Missouri attorney and a Certified Public Accountant (CPA)&rdquo; and &ldquo;As both an attorney and a CPA&rdquo; stay in the copy only if David confirms the license is active.</p><p><strong>Pending David&rsquo;s bar admission year (Q10):</strong> &ldquo;with over 15 years of legal experience&rdquo; was taken out of the heading. It remains in this paragraph, marked pending, until the bar year is confirmed. The heading is now &ldquo;Meet David Koonce.&rdquo;</p></div>
+</aside>
+<!-- REVIEW-NOTE END -->
 <p><a class="btn btn-blue btn-sm" href="https://golegalhero.com/about/">Read more about David</a></p>
 </div>
 </div>
@@ -171,6 +226,13 @@
 <p><a href="https://golegalhero.com/probate-trust-administration/affidavit-of-heirship/">Learn about heirship</a></p>
 </div>
 </div>
+<!-- REVIEW-NOTE START -->
+<aside class="review-note" role="note">
+<p class="review-note-label">REVIEWER NOTE</p>
+<div class="review-note-body"><p><strong>Open question (Q9):</strong> Whether to include Business Law here is not decided. This note marks the spot where a Business Law item would appear in the navigation, footer quick links, or services if David chooses to include it. It is not a decision to remove or keep the Business Law Office page.</p></div>
+</aside>
+<!-- REVIEW-NOTE END -->
+
 </div></section>
 
 <section class="cta-band" id="mid-cta"><div class="wrap">
@@ -201,7 +263,13 @@
 <footer>&mdash; Belinda C.</footer>
 </blockquote>
 -->
-<p class="form-annotate hidden-item-note"><strong>Mockup note:</strong> The Belinda C. testimonial is hidden for now. Its wording was not edited. A copy is kept in the HTML comment above (as the live-site instruction is to unpublish or disable the module, not delete it).</p>
+<!-- REVIEW-NOTE START -->
+<aside class="review-note" role="note">
+<p class="review-note-label">REVIEWER NOTE</p>
+<div class="review-note-body"><p>The Belinda C. testimonial is hidden for now. Its wording was not edited. A copy is kept in the HTML comment above (as the live-site instruction is to unpublish or disable the module, not delete it).</p></div>
+</aside>
+<!-- REVIEW-NOTE END -->
+
 </div></section>
 
 <section class="cta-band" id="assist"><div class="wrap">
@@ -218,19 +286,26 @@
 <p>This website is for general information only. It is not legal advice, and visiting it or contacting Legal Hero through it does not create an attorney-client relationship.</p>
 </div></section>
 
-<div class="legend-wrap"><div class="changes">
-<h2>Homepage mockup notes (remove before publishing)</h2>
+<!-- REVIEW-NOTE START -->
+<aside class="review-note" role="note">
+<p class="review-note-label">REVIEWER NOTE</p>
+<div class="review-note-body"><h2>Homepage mockup notes (remove before publishing)</h2>
 <ul>
-<li>Built from the paste-ready section of <a href="https://docs.google.com/document/d/1OID59ocPJ-El4CkOgA_52Esx-r8HPPoWzldoiz_WNTc/edit">Legal Hero Homepage Copy Revision</a> (issadocs, Dec 7, 2026). Section order and headings follow that Doc. Mockup only; the live site was not edited.</li>
+<li>Built from the paste-ready section of the copywriter Doc, then updated to Issa&rsquo;s Dec 7 fixes (the copywriter is updating the Doc to match). Mockup only; the live site was not edited.</li>
 <li>Recommended H1 is used. Alternatives in the Doc, not shown: &ldquo;Plan Your Estate or Settle a Loved One&rsquo;s, With One Attorney by Your Side&rdquo;; &ldquo;St. Louis Estate Planning and Probate, Handled Directly by Attorney David Koonce.&rdquo;</li>
 <li>Removed, per David&rsquo;s Dec 7 approval: &ldquo;Saved Millions,&rdquo; &ldquo;2000 Clients Served,&rdquo; &ldquo;our attorneys,&rdquo; and &ldquo;expert&rdquo; / &ldquo;expert assistance.&rdquo; The Belinda C. testimonial is hidden, wording unchanged, in an HTML comment.</li>
-<li>Stats strip: Version A is &ldquo;Attorney and CPA &middot; Work directly with David &middot; Free consultation.&rdquo; Version B removes the strip. Both are labelled as pending David&rsquo;s OK (and Option A also waits on CPA license confirmation in the Doc).</li>
-<li>The consultation form is a reusable component (<code>consult-form.js</code>). Intended live behavior: redirect to /thank-you/?form=home-top, form_id home-top, notifications to info@golegalhero.com. The form does not submit anywhere. The success message is shown only after a valid mock submit.</li>
-<li>Missouri Rule 4-7.2(f) disclaimer in the band above the footer and again in the footer: &ldquo;The choice of a lawyer is an important decision and should not be based solely upon advertisements.&rdquo; Source: official Supreme Court of Missouri Rule 4-7.2 page at https://www.courts.mo.gov/page.jsp?id=198957, verified from the Internet Archive capture dated March 4, 2025 (20:45:02 UTC), <a href="https://web.archive.org/web/20250304204502/https://www.courts.mo.gov/page.jsp?id=198957">web.archive.org/web/20250304204502/https://www.courts.mo.gov/page.jsp?id=198957</a>. The live courts.mo.gov page returned HTTP 403 to this environment&rsquo;s fetchers. The Doc&rsquo;s second footer line (&ldquo;not legal advice&rdquo;) is included with it.</li>
-<li>No prices or fee amounts appear on this page. The live &ldquo;Pricing Transparency&rdquo; and related feature tiles were removed, as the Doc specifies.</li>
-<li>Pending items the Doc flags for David (hours 8&ndash;5 vs. Google/site 9&ndash;5, CPA license, service area &ldquo;No Illinois,&rdquo; H1 choice, trust-strip choice, and others) are listed in the builder report. They are not marked in the visible copy, per the Doc.</li>
-</ul>
-</div></div>
+<li>Dropped the third-person personal line: &ldquo;David enjoys triathlons, cooking (especially barbecue) and writing in the third person.&rdquo;</li>
+<li>Hours are confirmed as Monday to Friday, 8 a.m. to 5 p.m., and are no longer pending.</li>
+<li>Footer service area: St. Louis City, St. Louis County, St. Charles County, Jefferson County and Washington County. &ldquo;No Illinois&rdquo; was removed.</li>
+<li>Stats strip: Version A is &ldquo;Attorney and CPA &middot; Work directly with David &middot; Free consultation,&rdquo; with the CPA wording marked pending an active CPA license. Version B removes the strip. Both remain pending David&rsquo;s OK on the strip itself.</li>
+<li>&ldquo;Over 15 Years of Legal Experience&rdquo; was removed from the heading. The remaining &ldquo;over 15 years of legal experience&rdquo; in the bio is marked pending David&rsquo;s bar admission year (Q10).</li>
+<li>Business Law is marked as an open question (Q9) in the nav, footer, and services &mdash; not as a decision.</li>
+<li>The consultation form is a reusable component (<code>consult-form.js</code>). On mobile it sits directly under the H1. The live build uses <code>[fluentform id="1"]</code> in that spot. Intended redirect: /thank-you/?form=home-top, form_id home-top, notifications to info@golegalhero.com. The form does not submit anywhere.</li>
+<li>Missouri Rule 4-7.2(f) disclaimer: &ldquo;The choice of a lawyer is an important decision and should not be based solely upon advertisements.&rdquo; Source: official Supreme Court of Missouri Rule 4-7.2 page at https://www.courts.mo.gov/page.jsp?id=198957, verified from the Internet Archive capture dated March 4, 2025 (20:45:02 UTC), <a href="https://web.archive.org/web/20250304204502/https://www.courts.mo.gov/page.jsp?id=198957">Wayback capture</a>.</li>
+<li>Use the &ldquo;Hide reviewer notes&rdquo; control to preview the page clean. Reviewer notes use the <code>.review-note</code> class and <code>&lt;!-- REVIEW-NOTE START/END --&gt;</code> comments so they can be stripped before publishing.</li>
+</ul></div>
+</aside>
+<!-- REVIEW-NOTE END -->
 </main>
 <footer class="site-footer"><div class="wrap"><div class="footer-grid">
 <div><img src="data:image/png;base64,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" alt="Legal Hero" width="190" height="75"></div>
@@ -242,14 +317,20 @@
 <li><a href="https://golegalhero.com/probate-trust-administration/">Probate and Trust Administration</a></li>
 <li><a href="#consult-form">Schedule a Free Consultation</a></li>
 </ul>
+<!-- REVIEW-NOTE START -->
+<aside class="review-note" role="note">
+<p class="review-note-label">REVIEWER NOTE</p>
+<div class="review-note-body"><p><strong>Open question (Q9):</strong> Whether to include Business Law here is not decided. This note marks the spot where a Business Law item would appear in the navigation, footer quick links, or services if David chooses to include it. It is not a decision to remove or keep the Business Law Office page.</p></div>
+</aside>
+<!-- REVIEW-NOTE END -->
 </div>
 <div><h2>CONTACT</h2>
 <p>Legal Hero</p>
 <p>1019 S Big Bend Blvd, Richmond Heights, MO 63117</p>
 <p><a href="tel:3148163081">(314) 816-3081</a></p>
 <p><a href="mailto:info@golegalhero.com">info@golegalhero.com</a></p>
-<p>Hours: Monday to Friday, 8:00 a.m. to 5:00 p.m.</p>
-<p>Service area: St. Louis County, Jefferson County, and Washington County. No Illinois.</p>
+<p>Hours: Monday to Friday, 8 a.m. to 5 p.m.</p>
+<p>Service area: St. Louis City, St. Louis County, St. Charles County, Jefferson County and Washington County.</p>
 </div>
 </div>
 <p class="footer-disclaimer" style="margin:22px 0 0;font-size:13px;line-height:1.55;color:#d9dee3">The choice of a lawyer is an important decision and should not be based solely upon advertisements.</p>
@@ -258,12 +339,9 @@
 <!-- Sticky mobile call bar (mobile only) -->
 <a class="sticky-call" href="tel:3148163081" aria-label="Call Legal Hero at (314) 816-3081"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1L6.6 10.8z"/></svg>Call (314) 816-3081</a>
 <script src="consult-form.js"></script>
+<script src="review-notes.js"></script>
 <script>
 (function () {
-  var mount = document.querySelector("[data-consult-form]");
-  if (mount && window.LHConsultForm) {
-    window.LHConsultForm.mount(mount, { formId: mount.getAttribute("data-form-id") || "home-top" });
-  }
   var a = document.getElementById("btn-version-a");
   var b = document.getElementById("btn-version-b");
   var va = document.getElementById("stats-version-a");
