@@ -45,9 +45,17 @@ Fact-check sheet: [Legal Hero Ad Landing Pages – Fact Check (Dec 4, 2026)](htt
 - Brand: Source Serif Pro headings, Poppins body; #222d3a, #18212b, #00a34b, #005aaa, gradient #008374 to #006a96, #f9f9f9
 - Logos are inlined as data URIs (no image files)
 
-## Reviewer aids (remove before publishing)
+## Reviewer notes (strip before publishing)
 
-Near the bottom of each page: a reviewer key explaining the yellow highlight, and a "Fact-check edits on this page" log.
+Every reviewer-only block uses a consistent pattern so it is easy to find and delete:
+
+- HTML comments: `<!-- REVIEW-NOTE START -->` … `<!-- REVIEW-NOTE END -->`
+- Class: `review-note`, with a dashed magenta border, a yellow inner edge, and a **REVIEWER NOTE** label
+- A **Hide reviewer notes** / **Show reviewer notes** control (from `review-notes.js`) previews the page clean. The control itself stays visible. The choice is remembered for the tab in `sessionStorage`.
+
+Yellow `mark.pending` highlights on fact-checked claims are not reviewer notes; they stay visible in the clean preview because they are part of the draft copy. Hours are no longer pending (confirmed Monday–Friday, 8 a.m. to 5 p.m.) and those highlights have been removed.
+
+Shared form: `consult-form.js` auto-mounts every `[data-consult-form]` element. Set `data-form-id` (and, on the homepage, `data-live-shortcode`) on the mount point. The form does not submit anywhere.
 
 ## Status update (Dec 4, 2026 recheck)
 
@@ -72,3 +80,18 @@ Built from the paste-ready section of the [Legal Hero Homepage Copy Revision](ht
 - Footer includes the Missouri Rule 4-7.2(f) disclaimer and the Doc's "not legal advice" line.
 - No prices.
 - Preview: https://raw.githack.com/issadocs/lh-ad-landing-mockups/main/homepage.html (raw.githack, not rawcdn).
+
+## Homepage and form updates (Dec 7, 2026, Issa's fixes)
+
+Mockup only. Nothing on golegalhero.com has been changed. The copywriter is updating the homepage Doc to match these fixes.
+
+- Footer service area: St. Louis City, St. Louis County, St. Charles County, Jefferson County and Washington County. "No Illinois" was removed.
+- Hours are confirmed Monday–Friday, 8 a.m. to 5 p.m. Hours pending notes were removed from the homepage and from all six ad-page mockups.
+- "Over 15 Years of Legal Experience" was removed from the Meet David heading. The remaining years-of-experience mention in the bio is marked pending David's bar admission year (Q10).
+- "Licensed Missouri attorney and CPA" and every other CPA mention, including Option A of the stats strip, are marked pending an active CPA license.
+- Business law is an open question (Q9), marked with a reviewer note at the nav, footer, and services spots — not recorded as a decision.
+- The third-person personal line was dropped: "David enjoys triathlons, cooking (especially barbecue) and writing in the third person."
+- On mobile, the full consultation form sits directly under the H1 (large and prominent; no button that scrolls to it). A reviewer note says the live build uses `[fluentform id="1"]` in that spot. Desktop still shows the form beside the hero copy.
+- All six ad landing mockups now use `consult-form.js` in place of their previous top and bottom forms, each with its own `form_id` (`lp-estate-planning`, `lp-estate-planning-bottom`, and the same pattern for the other pages). Existing fact-checked copy and non-hours pending highlights are unchanged.
+
+Preview: https://raw.githack.com/issadocs/lh-ad-landing-mockups/main/homepage.html (raw.githack, not rawcdn).
