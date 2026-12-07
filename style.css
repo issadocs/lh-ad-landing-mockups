@@ -192,6 +192,10 @@ mark.pending{background:var(--note);border-bottom:2px solid var(--note-border);p
 body.review-notes-hidden .review-note{display:none!important}
 .optional-label{font-weight:400;color:var(--muted)}
 .form-success{background:#e8f6ee;border-left:4px solid var(--green);border-radius:0 4px 4px 0;padding:14px 16px;margin-top:8px}
+.form-redirect-note{background:#fff8d6;border:2px dashed #c2185b;border-radius:6px;padding:12px 14px;margin-top:8px;color:var(--ink);font-size:14px;line-height:1.55}
+.form-redirect-note p{margin:0 0 6px}
+.form-redirect-note p:last-child{margin:0}
+.form-redirect-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#c2185b}
 .form-success p{margin:0}
 .home-form .field-row-3,.consult-form .field-row-3{display:grid;grid-template-columns:1fr;gap:12px}
 @media (min-width:600px){

@@ -16,7 +16,7 @@
     );
   }
 
-  function formMarkup(idPrefix) {
+  function formMarkup(idPrefix, formId) {
     return (
       "<h2>Request a Free Consultation</h2>" +
       '<p class="form-intro">Tell David a little about what you need. Prefer to talk? <a href="tel:3148163081">Call (314) 816-3081</a>.</p>' +
@@ -43,8 +43,12 @@
         '<button class="btn btn-green" type="submit">Request a Free Consultation</button>' +
       "</form>" +
       '<p class="small-print">Submitting this form does not create an attorney-client relationship.</p>' +
-      '<div class="form-success" hidden>' +
-        "<p>Thank you. We received your request. David&rsquo;s office will contact you during business hours, Monday through Friday, 8 a.m. to 5 p.m. If you need to reach David sooner, please <a href=\"tel:3148163081\">call (314) 816-3081</a>. Sending this form does not create an attorney-client relationship.</p>" +
+      '<div class="form-redirect-note" hidden role="status" aria-live="polite">' +
+        '<p class="form-redirect-label">Mockup only: redirect instead of an on-page message</p>' +
+        "<p>On the live site, a valid submit redirects the visitor to <code>/thank-you/?form=" + formId +
+        "</code> (form_id <code>" + formId +
+        "</code>). The redirect wins over the on-page success message, because the redirect is what lead tracking counts. " +
+        "This mockup stays on this page and does not show the success message. Nothing was submitted.</p>" +
       "</div>"
     );
   }
@@ -59,19 +63,20 @@
     if (!el.id) el.id = idPrefix + "-form";
     var annotation =
       "<p>This is the reusable consultation form component, built once and reused on every page. " +
-      "On a live site, a successful submit would redirect to <code>/thank-you/?form=" + formId +
-      "</code>, carry its own <code>form_id</code> (<code>" + formId +
-      "</code>), and send notifications to info@golegalhero.com (that address is for developers only and is not shown in the form or the success message). " +
-      "This form does not submit anywhere.</p>";
+      "For the live build, the PM decided the <code>/thank-you/?form=" + formId +
+      "</code> redirect wins over the on-page success message, because the redirect is what lead tracking counts. " +
+      "The on-page success message is removed from this mockup. After a valid mock submit, this spot shows the redirect annotation instead. " +
+      "Notifications go to info@golegalhero.com (that address is for developers only and is not shown in the form). " +
+      "This form does not submit anywhere and does not navigate away.</p>";
     if (liveShortcode) {
       annotation +=
         "<p>The live build uses the real Fluent form shortcode <code>" +
         liveShortcode.replace(/</g, "&lt;").replace(/>/g, "&gt;") +
         "</code> in this spot.</p>";
     }
-    el.innerHTML = formMarkup(idPrefix) + note(annotation);
+    el.innerHTML = formMarkup(idPrefix, formId) + note(annotation);
     var form = el.querySelector("form");
-    var success = el.querySelector(".form-success");
+    var redirectNote = el.querySelector(".form-redirect-note");
     var intro = el.querySelector(".form-intro");
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -82,7 +87,7 @@
       }
       form.hidden = true;
       if (intro) intro.hidden = true;
-      success.hidden = false;
+      redirectNote.hidden = false;
       return false;
     });
     el.setAttribute("data-mounted", "1");
