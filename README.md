@@ -121,3 +121,39 @@ Mockup only. Nothing on golegalhero.com has been changed.
 
 - Issa approved showing the trust strip by default. The homepage mockup now shows "Attorney and CPA · Work directly with David · Free consultation" directly under the hero, with no toggle and no pending note.
 - "Work directly with David" appears only in that strip.
+
+
+## Blog post mockups (December 11, 2026)
+
+Mockups only. Nothing on golegalhero.com has been changed. Every page has `<meta name="robots" content="noindex,nofollow">`.
+
+Five new estate planning blog posts, built from the Google Docs in issadocs (text used as it stands; SEO title in `<title>`, meta description in `<meta name="description">`, FAQ JSON-LD in a `<script type="application/ld+json">` block exactly as given, and a visible FAQ section that matches it). The layout follows the Divi blog post template on golegalhero.com: navy top bar, white menu bar, navy title band with the H1, featured image, article body, then a navy footer. Styles are in `blog/blog.css` (navy #18212b, teal #007b7f).
+
+| Post | File |
+|---|---|
+| Power of attorney | blog/power-of-attorney.html |
+| Avoid probate | blog/avoid-probate.html |
+| Medicaid / MAPT | blog/medicaid-mapt.html |
+| Pour-over will | blog/pour-over-will.html |
+| Special needs trusts | blog/special-needs-trusts.html |
+
+Preview with raw.githack pinned to a commit SHA (never /main/, which caches stale files): `https://raw.githack.com/issadocs/lh-ad-landing-mockups/<full-commit-sha>/blog/<file>`.
+
+Notes:
+
+- The Docs give no byline or publish date, so the pages show none.
+- Each page ends with the call box (tel: link plus a free consultation button) and the Missouri Rule 4-7.2(f) line in the footer. The Docs' own closing disclaimers are kept under the call box.
+- Featured images are 1200x630 JPGs (about 80 quality). The GitHub connector used to push these files only handles text, so each page embeds its image as a base64 data URI, and the same JPG is stored as base64 text in `blog/images/<name>.jpg.b64`. To rebuild a JPG: `base64 -d blog/images/<name>.jpg.b64 > <name>.jpg`.
+- The menu shows the top-level items only (no dropdowns), and the social icons are left out.
+
+## CREDITS
+
+Featured images are free-licensed stock (Unsplash License or Pexels License). Each page shows a small "Photo: Name / Source" credit under the image.
+
+| Post | Photo page | Photographer | License | Alt text |
+|---|---|---|---|---|
+| Power of attorney | https://www.pexels.com/photo/elderly-couple-completing-documents-7477698/ | [Kampus Production](https://www.pexels.com/@kampus/) | Pexels License | An older couple sitting together at a table at home, going over paperwork and filling out a document |
+| Avoid probate | https://unsplash.com/photos/a-family-poses-for-a-photo-outside-their-home-eaxQboEie_g | [leoon liang](https://unsplash.com/@leoonliang) | Unsplash License | Three generations of a family posing together in front of their home: two adults standing, a young child, and a grandmother seated |
+| Medicaid / MAPT | https://www.pexels.com/photo/grandfather-and-grandson-talking-in-kitchen-10388742/ | [Ron Lach](https://www.pexels.com/@ron-lach/) | Pexels License | An older man and a teenage grandson talking over breakfast at a kitchen table at home |
+| Pour-over will | https://unsplash.com/photos/elderly-couple-reviewing-documents-at-home-hnRs_icKhCI | [Vitaly Gariev](https://unsplash.com/@silverkblack) | Unsplash License | An older couple seated on a living room sofa, reading through documents together |
+| Special needs trusts | https://unsplash.com/photos/a-young-woman-with-down-syndrome-laughing-CsYKGc-H8-Y | [Brooke Balentine](https://unsplash.com/@brookebalentine) | Unsplash License | A young woman with Down syndrome laughing warmly against a red wall |
